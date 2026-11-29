@@ -139,6 +139,88 @@
     }, REFRESH_MS);
   }
 
+  // ---------- 分享 ----------
+  /** 站点地址：正式域名用 canonical，本地/局域网调试则用当前地址 */
+  function siteUrl() {
+    var host = location.hostname;
+    var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '' ||
+      /^192\.168\./.test(host) || /^10\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+    if (isLocal || location.protocol === 'file:') {
+      return location.protocol === 'file:' ? '' : location.origin + location.pathname;
+    }
+    var link = document.querySelector('link[rel="canonical"]');
+    if (link && link.href) return link.href;
+    return location.origin + location.pathname;
+  }
+
+  /** 生成一条适合贴到群里的分享文案 */
+  function shareText(game) {
+    var lines = [];
+    lines.push('【Epic 限时免费】' + (game.title || ''));
+    var meta = [];
+    if (game.originalPriceText) meta.push('原价 ' + game.originalPriceText);
+    if (game.endDateText) meta.push(game.endDateText + ' 截止');
+    if (meta.length) lines.push(meta.join(' · '));
+    if (game.descriptionZh || game.description) lines.push((game.descriptionZh || game.description));
+    if (game.storeUrl) lines.push('领取：' + game.storeUrl);
+    lines.push('更多免费游戏：' + siteUrl());
+    return lines.join('\n');
+  }
+
+  /** 复制到剪贴板，兼容不支持 clipboard API 的环境 */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error('复制失败'));
+    });
+  }
+
+  function bindShare(button, game) {
+    var label = button.querySelector('.btn-share-label');
+    var original = label ? label.textContent : '';
+    var timer = null;
+
+    function flash(text, ok) {
+      if (label) label.textContent = text;
+      button.classList.toggle('is-done', !!ok);
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (label) label.textContent = original;
+        button.classList.remove('is-done');
+      }, 1800);
+    }
+
+    button.addEventListener('click', function () {
+      var text = shareText(game);
+      copyText(text)
+        .then(function () { flash('已复制', true); })
+        .catch(function () {
+          // 复制失败就退化成系统分享
+          if (navigator.share) {
+            navigator.share({ title: game.title || 'Epic 免费游戏', text: text }).catch(function () {
+              flash('复制失败', false);
+            });
+          } else {
+            flash('复制失败', false);
+          }
+        });
+    });
+  }
+
   // ---------- 渲染大卡片 ----------
   function renderCard(tpl, game) {
     var node = tpl.content.firstElementChild.cloneNode(true);
@@ -164,7 +246,11 @@
     if (sub) subEl.textContent = sub; else subEl.hidden = true;
 
     var descEl = node.querySelector('.card-desc');
-    if (game.description) descEl.textContent = game.description; else descEl.hidden = true;
+    var desc = game.descriptionZh || game.description;
+    if (desc) descEl.textContent = desc; else descEl.hidden = true;
+
+    var shareBtn = node.querySelector('.btn-share');
+    if (shareBtn) bindShare(shareBtn, game);
 
     node.querySelector('.price-old').textContent = game.originalPriceText || '';
 

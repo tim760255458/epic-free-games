@@ -14,6 +14,7 @@
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { translateToZh, saveCache } from './translate.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -149,6 +150,7 @@ function normalize(el) {
     id: el.id,
     title: el.title,
     description: trimText(el.description),
+    descriptionFull: String(el.description || '').replace(/\s+/g, ' ').trim(),
     seller: el.seller?.name || null,
     offerType: el.offerType || null,
     offerTypeLabel: OFFER_TYPE_LABEL[el.offerType] || '游戏',
@@ -245,6 +247,23 @@ async function main() {
   });
 
   for (const s of skipped) console.log(`  · 已排除 ${s.title} — ${s.reason}`);
+
+  // 简介翻成中文：面向中文用户，英文简介读起来很别扭。
+  // 翻译失败就保留英文，不影响站点生成。
+  const all = [...current, ...upcoming];
+  if (all.length) console.log(`→ 翻译 ${all.length} 条简介`);
+  for (const g of all) {
+    const zh = await translateToZh(g.descriptionFull || g.description);
+    if (zh) {
+      g.description = trimText(zh);
+      g.descriptionZh = trimText(zh);
+      g.translated = true;
+    } else {
+      g.descriptionZh = null;
+      g.translated = false;
+    }
+  }
+  await saveCache();
 
   // 拿不到数据时不要覆盖旧文件，避免把线上站点刷成空
   if (current.length === 0 && upcoming.length === 0) {

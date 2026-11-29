@@ -352,6 +352,46 @@ h1 {
   letter-spacing: -.02em;
 }
 
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+}
+
+.btn-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 12px;
+  border: 1px solid var(--line, rgba(255,255,255,.14));
+  background: rgba(255, 255, 255, .06);
+  color: var(--fg-1, #eef0f6);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .2s ease, transform .18s ease, border-color .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-share .ico { width: 16px; height: 16px; opacity: .9; }
+
+.btn-share:active { transform: scale(.96); background: rgba(255,255,255,.11); }
+
+@media (hover: hover) {
+  .btn-share:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.24); }
+}
+
+.btn-share.is-done {
+  color: var(--free, #6ee7a8);
+  border-color: rgba(110, 231, 168, .45);
+  background: rgba(110, 231, 168, .1);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -522,6 +562,15 @@ code {
 .site-foot a { color: var(--fg-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
 
 /* ---------- 响应式 ---------- */
+/* 窄屏：价格 + 分享 + 领取 一行放不下，按钮收成图标 */
+@media (max-width: 400px) {
+  .card-foot { gap: 10px; }
+  .btn-share { padding: 0 12px; }
+  .btn-share-label { display: none; }
+  .btn { padding: 0 15px; font-size: 14.5px; }
+  .price-free { font-size: 20px; }
+}
+
 @media (min-width: 640px) {
   .wrap { padding: 0 24px; }
   h1 { font-size: 24px; }

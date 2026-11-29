@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0b0b10">
 <title>本周 Epic 免费游戏</title>
 <meta name="description" content="Epic 每周免费游戏速览：本周可领、剩余时间、下周预告。">
+<!-- 部署后把这里换成正式域名，分享文案里的网站链接会用它 -->
+<link rel="canonical" href="https://epic-free-games.pages.dev/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preconnect" href="https://cdn1.epicgames.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -97,7 +99,18 @@
           <span class="price-old"></span>
           <span class="price-free">¥0</span>
         </div>
-        <a class="btn" target="_blank" rel="noopener">去领取</a>
+        <div class="card-actions">
+          <button class="btn-share" type="button" aria-label="复制这款游戏的分享文案">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>
+            </svg>
+            <span class="btn-share-label">分享</span>
+          </button>
+          <a class="btn" target="_blank" rel="noopener">去领取</a>
+        </div>
       </div>
       <p class="card-window"></p>
     </div>

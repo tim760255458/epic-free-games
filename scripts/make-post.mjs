@@ -77,6 +77,25 @@ function priceText(g) {
   return '';
 }
 
+/** 简介：优先用中文，没翻译过就退回原文。按整句截断，避免半句话 */
+function descText(g, max = 80) {
+  const d = g.descriptionZh || g.description || '';
+  const t = String(d).replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  if (t.length <= max) return t;
+
+  // 在 max 范围内找最后一个句末标点，找不到再硬截
+  const head = t.slice(0, max);
+  const cut = Math.max(
+    head.lastIndexOf('。'),
+    head.lastIndexOf('！'),
+    head.lastIndexOf('？'),
+    head.lastIndexOf('；')
+  );
+  if (cut >= max * 0.5) return head.slice(0, cut + 1);
+  return head.trimEnd() + '…';
+}
+
 /** 纯文本版：直接粘到 QQ 群 */
 function buildText(data) {
   const site = opts.site.replace(/\/+$/, '') + '/';
@@ -92,6 +111,8 @@ function buildText(data) {
       if (i > 0) lines.push('');
       const p = priceText(g);
       lines.push(`《${g.title}》${p ? ` 原价 ${p}` : ''}`);
+      const d = descText(g);
+      if (d) lines.push(d);
       if (g.endDate) lines.push(`⏰ ${fmtDayTime(g.endDate)} 截止（${remainText(g.endDate)}）`);
       if (g.storeUrl) lines.push(`👉 ${g.storeUrl}`);
     });
@@ -134,6 +155,7 @@ function buildCard(data) {
     text: buildText(data),
     current: current.map((g) => ({
       title: g.title,
+      description: descText(g, 200) || null,
       originalPrice: g.originalPriceText || priceText(g) || null,
       cover: g.coverTall || g.cover || null,
       storeUrl: g.storeUrl || null,
