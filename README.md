@@ -20,9 +20,11 @@ epic-free-games/
 │   ├── app.js                  # 渲染 + 倒计时
 │   └── games.js                # 由 build 生成，内联的数据（勿手改）
 ├── data/
-│   └── games.json              # 抓取结果（数据源）
+│   ├── games.json              # 抓取结果（数据源）
+│   └── translation-cache.json  # 简介翻译缓存（自动生成）
 ├── scripts/
 │   ├── fetch-games.mjs         # 抓取 API → data/games.json
+│   ├── translate.mjs           # 简介英文 → 中文（带缓存）
 │   ├── build.mjs               # games.json → assets/games.js（内联）
 │   ├── make-post.mjs           # games.json → 群推送文案 / 卡片 JSON
 │   └── daily.sh                # 本机 cron 用：抓取+构建+commit+push
@@ -228,6 +230,9 @@ curl -s -X POST 'http://127.0.0.1:5700/send_group_msg' \
 - 页面挂很久时，会在最近的截止时间过后自动 reload 一次。
 - 图挂了会自动降级到备选图（wide → tall → thumb），全挂就隐藏图片，不留破图。
 - 尊重 `prefers-reduced-motion`，关掉动画。
+- **分享按钮**：每张卡片都有，点一下把「标题 / 原价 / 中文简介 / 截止时间 / 商店链接 / 站点链接」复制到剪贴板，直接粘到群里。窄屏（<400px）自动收成图标，避免和「去领取」挤。复制失败时退化成系统分享面板。
+- **分享里的站点链接**：正式部署后用 `index.html` 里 `<link rel="canonical">` 的地址；本地或局域网调试（localhost / 192.168.x.x / 10.x）自动改用当前地址，方便你在手机上测。
+- **简介中文化**：Epic 接口只给英文简介，抓取时会调 MyMemory 免费接口翻译并缓存到 `data/translation-cache.json`。翻译失败就保留英文，不影响站点生成；缓存命中不发请求，省配额。
 
 ## 免责声明
 
