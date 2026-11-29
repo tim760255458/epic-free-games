@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b10">
+<title>本周 Epic 免费游戏</title>
+<meta name="description" content="Epic 每周免费游戏速览：本周可领、剩余时间、下周预告。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://cdn1.epicgames.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="glow" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <h1>本周 Epic 免费游戏</h1>
+    </div>
+    <p class="sub">限时免费领取，领了永久入库。</p>
+    <div class="meta">
+      <span class="meta-item">
+        <span class="meta-k">更新于</span>
+        <span class="meta-v" id="updated-at">—</span>
+      </span>
+      <span class="meta-item" id="week-badge" hidden>
+        <span class="meta-k">本周</span>
+        <span class="meta-v" id="week-count">—</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <noscript>
+    <p class="notice">需要开启 JavaScript 才能看到游戏列表。数据在 <code>data/games.json</code>。</p>
+  </noscript>
+
+  <section class="section" id="current-section" hidden>
+    <div class="section-head">
+      <h2>现在可领</h2>
+      <span class="section-tag" id="current-tag">本周免费</span>
+    </div>
+    <div class="cards" id="current-cards"></div>
+  </section>
+
+  <section class="section" id="upcoming-section" hidden>
+    <div class="section-head">
+      <h2>下周预告</h2>
+      <span class="section-tag muted" id="upcoming-tag">即将开始</span>
+    </div>
+    <div class="upcoming-grid" id="upcoming-cards"></div>
+  </section>
+
+  <section class="section" id="empty-section" hidden>
+    <div class="empty">
+      <p class="empty-emoji">🫥</p>
+      <p class="empty-title">这周好像没有免费游戏</p>
+      <p class="empty-sub">Epic 偶尔会空档一周，下周再来看看。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-line">
+      数据来自 <a href="https://store.epicgames.com/zh-CN/free-games" target="_blank" rel="noopener">Epic 游戏商城</a>，
+      每日自动更新。以商店页面为准。
+    </p>
+    <p class="foot-line dim">免费游戏通常在北京时间周四 23:00 左右切换。</p>
+  </div>
+</footer>
+
+<template id="tpl-card">
+  <article class="card">
+    <a class="card-media" target="_blank" rel="noopener">
+      <img class="card-img" alt="" loading="lazy" decoding="async">
+      <div class="card-scrim"></div>
+      <span class="badge badge-free">限时免费</span>
+      <span class="badge badge-type"></span>
+      <div class="card-media-foot">
+        <span class="countdown" data-countdown>
+          <span class="cd-label">剩余</span>
+          <span class="cd-value">—</span>
+        </span>
+      </div>
+    </a>
+    <div class="card-body">
+      <h3 class="card-title"></h3>
+      <p class="card-sub"></p>
+      <p class="card-desc"></p>
+      <div class="card-foot">
+        <div class="price">
+          <span class="price-old"></span>
+          <span class="price-free">¥0</span>
+        </div>
+        <a class="btn" target="_blank" rel="noopener">去领取</a>
+      </div>
+      <p class="card-window"></p>
+    </div>
+  </article>
+</template>
+
+<template id="tpl-mini">
+  <article class="mini">
+    <a class="mini-media" target="_blank" rel="noopener">
+      <img class="mini-img" alt="" loading="lazy" decoding="async">
+      <span class="badge badge-soon">下周</span>
+    </a>
+    <div class="mini-body">
+      <h3 class="mini-title"></h3>
+      <p class="mini-meta"></p>
+      <p class="mini-date"></p>
+    </div>
+  </article>
+</template>
+
+<script src="assets/games.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
