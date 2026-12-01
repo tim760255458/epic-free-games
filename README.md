@@ -21,13 +21,17 @@ epic-free-games/
 │   └── games.js                # 由 build 生成，内联的数据（勿手改）
 ├── data/
 │   ├── games.json              # 抓取结果（数据源）
+│   ├── widget.json             # 小组件专用精简数据，由 build 生成（勿手改）
 │   └── translation-cache.json  # 简介翻译缓存（自动生成）
 ├── scripts/
 │   ├── fetch-games.mjs         # 抓取 API → data/games.json
 │   ├── translate.mjs           # 简介英文 → 中文（带缓存）
-│   ├── build.mjs               # games.json → assets/games.js（内联）
+│   ├── build.mjs               # games.json → assets/games.js + data/widget.json
 │   ├── make-post.mjs           # games.json → 群推送文案 / 卡片 JSON
 │   └── daily.sh                # 本机 cron 用：抓取+构建+commit+push
+├── widgets/
+│   ├── scriptable/epic-free-games.js  # iOS Scriptable 小组件脚本
+│   └── kwgt/README.md                 # 安卓 KWGT 小组件搭建指南 + 公式清单
 ├── .github/workflows/update.yml # 每天定时抓取 + commit
 ├── .nojekyll                   # GitHub Pages 用，跳过 Jekyll
 └── package.json
@@ -59,8 +63,8 @@ python3 -m http.server 8899
 | 命令 | 作用 |
 | --- | --- |
 | `node scripts/fetch-games.mjs` | 只抓数据，写 `data/games.json` |
-| `node scripts/build.mjs` | 把 json 内联进 `assets/games.js` |
-| `node scripts/build.mjs --check` | 检查 json 是否合法、内联是否过期（CI 用） |
+| `node scripts/build.mjs` | 把 json 内联进 `assets/games.js`，并生成 `data/widget.json` |
+| `node scripts/build.mjs --check` | 检查 json 是否合法、内联与 widget.json 是否过期（CI 用） |
 | `node scripts/make-post.mjs` | 打印群推送文案 |
 | `node scripts/make-post.mjs --json` | 输出卡片 JSON，给机器人用 |
 | `node scripts/fetch-games.mjs --include-f2p` | 把原价 0 的永久免费网游也算进来（默认排除） |
@@ -222,6 +226,52 @@ curl -s -X POST 'http://127.0.0.1:5700/send_group_msg' \
 ```
 
 卡片里的 `cover` / `storeUrl` 可以直接喂给图文消息（`type:"image"` 或 `news` 模板）。
+
+## 手机小组件
+
+站点另外产出一份小组件专用数据 `data/widget.json`（约 700 B，构建时跟
+`assets/games.js` 一起生成，`npm run update` 会一并更新）：
+
+```
+https://tim760255458.github.io/epic-free-games/data/widget.json
+```
+
+字段只有画界面要用的那些：`updatedAt` / `updatedAtLocal` / `siteUrl`、
+`current[]`（`title`、`cover`、`storeUrl`、`originalPriceText`、`endDateText`、
+`endDate`、`remainDays`、`remainText`）、`upcoming[]`（`title`、`cover`、`startDateText`）。
+超过 2 KB 会自动裁掉多余的下周条目。GitHub Pages 默认带
+`access-control-allow-origin: *`，跨域直接拉没问题。
+
+### iOS（Scriptable）
+
+脚本在 [`widgets/scriptable/epic-free-games.js`](widgets/scriptable/epic-free-games.js)，
+纯 Scriptable API，无第三方依赖。
+
+装法：App Store 装 Scriptable → 新建脚本把文件内容粘进去保存 → 桌面长按加
+Scriptable 小组件（小 / 中 / 大都行）→ 长按组件「编辑小组件」，Script 选这个脚本。
+
+- **小尺寸**：本周第一个游戏的封面缩略图 + 标题 + 剩余天数
+- **中尺寸**：封面 + 标题 + 原价 + 截止时间
+- **大尺寸**：本周全部游戏 + 一行下周预告
+- 配色跟网页一致（`#0b0b10` 底、`#7c5cff` 紫、`#6ee7a8` 绿），点组件打开商店页，点空白处进站点。
+- 网络失败不白屏：读本地缓存，并标一行「数据获取失败 · 显示 <上次更新时间>」。
+- **限制**：刷新频率完全由 iOS 系统调度（通常 15~60 分钟一次），脚本里写
+  `refreshAfterDate` 只是建议值，写更短也不会更快。要立刻刷新就打开 Scriptable 跑一次脚本。
+
+### 安卓（KWGT）
+
+`widgets/kwgt/README.md` 里是公式清单 + 逐步操作。KWGT 的 `.kwgt` 预设是打包格式，
+没法手写生成，所以给的是「照抄公式自己搭」的路子，十分钟能搭完。
+
+- 拉数据：`$wg(".../data/widget.json", json, .current[0].title)$`，
+  更稳的是用 Flows 每小时 WebGet 一次落到全局变量，公式读 `gv(epicjson)`。
+- 封面图（位图公式）：`$wg(gv(epicjson), json, .current[0].cover)$`
+- 剩余天数：`$wg(gv(epicjson), json, .current[0].remainDays)$`
+- 点击跳转：图层 Touch → Open link，URL 填 `.current[0].storeUrl` 那条公式。
+- **限制**：安卓小组件不知道自己在不在屏幕上，KWGT 默认不会秒级刷新（设置里能改
+  Fast，但更耗电）；`wg()` 的远程内容由 Kustom 自己缓存，多久失效不可调，所以推荐
+  用 Flows + cron 控制抓取节奏；装了省电管家类应用要把 KWGT 和启动器加白名单，
+  否则组件会卡住不动。细节都写在 `widgets/kwgt/README.md` 的「已知限制」里。
 
 ## 小细节
 

@@ -40,12 +40,12 @@ if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   exit 0
 fi
 
-if git diff --quiet -- data/games.json assets/games.js; then
+if git diff --quiet -- data/games.json data/widget.json assets/games.js; then
   log "数据无变化，跳过提交"
   exit 0
 fi
 
-git add data/games.json assets/games.js
+git add data/games.json data/widget.json assets/games.js
 git commit -q -m "chore: 更新免费游戏数据 $(TZ=Asia/Shanghai date '+%F %H:%M')" || {
   log "提交失败"
   exit 1
