@@ -561,6 +561,60 @@ code {
 
 .site-foot a { color: var(--fg-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
 
+/* ---------- 桌面小组件安装说明 ---------- */
+.widgets-lead {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--fg-3);
+}
+
+.widget-box {
+  padding: 16px 18px 18px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, .022);
+}
+
+.widget-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 620;
+}
+
+.wd-ico { font-size: 15px; line-height: 1; }
+
+.widget-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  color: var(--fg-2);
+  line-height: 1.85;
+}
+
+.widget-steps li { margin-bottom: 4px; }
+.widget-steps li:last-child { margin-bottom: 0; }
+
+.widget-steps a {
+  color: var(--accent, #7c5cff);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(124, 92, 255, .4);
+}
+
+.widget-steps code {
+  font-size: .9em;
+}
+
+.widgets-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--fg-3);
+  line-height: 1.7;
+}
+
 /* ---------- 响应式 ---------- */
 /* 窄屏：价格 + 分享 + 领取 一行放不下，按钮收成图标 */
 @media (max-width: 400px) {
