@@ -587,6 +587,20 @@ code {
 
 .wd-ico { font-size: 15px; line-height: 1; }
 
+.widget-shot {
+  margin: 0 0 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line);
+}
+
+.widget-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .widget-steps {
   margin: 0;
   padding-left: 20px;
