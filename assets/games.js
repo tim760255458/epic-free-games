@@ -1,8 +1,8 @@
 /* 由 scripts/build.mjs 自动生成，请勿手改。 */
-/* 数据源: data/games.json — 更新时间 2026-12-07T04:17:51.203Z */
+/* 数据源: data/games.json — 更新时间 2026-12-07T11:23:50.540Z */
 window.__EPIC_FREE_GAMES__ = {
-  "updatedAt": "2026-12-07T04:17:51.203Z",
-  "updatedAtLocal": "2026-12-07 12:17",
+  "updatedAt": "2026-12-07T11:23:50.540Z",
+  "updatedAtLocal": "2026-12-07 19:23",
   "timezone": "Asia/Shanghai",
   "source": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions",
   "storeLocale": "zh-CN",
