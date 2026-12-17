@@ -1,8 +1,8 @@
 /* 由 scripts/build.mjs 自动生成，请勿手改。 */
-/* 数据源: data/games.json — 更新时间 2026-12-16T13:24:32.085Z */
+/* 数据源: data/games.json — 更新时间 2026-12-17T08:19:49.947Z */
 window.__EPIC_FREE_GAMES__ = {
-  "updatedAt": "2026-12-16T13:24:32.085Z",
-  "updatedAtLocal": "2026-12-16 21:24",
+  "updatedAt": "2026-12-17T08:19:49.947Z",
+  "updatedAtLocal": "2026-12-17 16:19",
   "timezone": "Asia/Shanghai",
   "source": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions",
   "storeLocale": "zh-CN",
@@ -12,7 +12,7 @@ window.__EPIC_FREE_GAMES__ = {
     {
       "id": "b5d4165634b946f2a40e5162a7b6288f",
       "title": "Mystery Game 2 - Holiday Sale 2026",
-      "description": "Mystery Game 2 - Holiday Sale 2026",
+      "description": "神秘游戏 2 - 2026 年假日特惠",
       "descriptionFull": "Mystery Game 2 - Holiday Sale 2026",
       "seller": "Epic Dev Test Account",
       "offerType": "OTHERS",
@@ -30,8 +30,8 @@ window.__EPIC_FREE_GAMES__ = {
       "startDateText": "12月18日 00:00",
       "endDateText": "12月19日 00:00",
       "endDateFull": "2026年12月19日 00:00",
-      "descriptionZh": null,
-      "translated": false
+      "descriptionZh": "神秘游戏 2 - 2026 年假日特惠",
+      "translated": true
     }
   ]
 };
