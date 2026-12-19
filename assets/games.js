@@ -1,8 +1,8 @@
 /* 由 scripts/build.mjs 自动生成，请勿手改。 */
-/* 数据源: data/games.json — 更新时间 2026-12-18T08:01:57.173Z */
+/* 数据源: data/games.json — 更新时间 2026-12-19T07:45:33.712Z */
 window.__EPIC_FREE_GAMES__ = {
-  "updatedAt": "2026-12-18T08:01:57.173Z",
-  "updatedAtLocal": "2026-12-18 16:01",
+  "updatedAt": "2026-12-19T07:45:33.712Z",
+  "updatedAtLocal": "2026-12-19 15:45",
   "timezone": "Asia/Shanghai",
   "source": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions",
   "storeLocale": "zh-CN",
@@ -10,10 +10,10 @@ window.__EPIC_FREE_GAMES__ = {
   "current": [],
   "upcoming": [
     {
-      "id": "7b086ec5e2da42aa95a0197c4bea79e2",
-      "title": "Mystery Game 3 - Holiday Sale 2026",
-      "description": "神秘游戏 3 - 2026 年假日特惠",
-      "descriptionFull": "Mystery Game 3 - Holiday Sale 2026",
+      "id": "72467132b3e742c79481a79eaf6c9acc",
+      "title": "Mystery Game 4 - Holiday Sale 2026",
+      "description": "神秘游戏 4 - 2026 年假日特惠",
+      "descriptionFull": "Mystery Game 4 - Holiday Sale 2026",
       "seller": "Epic Dev Test Account",
       "offerType": "OTHERS",
       "offerTypeLabel": "游戏",
@@ -25,12 +25,12 @@ window.__EPIC_FREE_GAMES__ = {
       "cover": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
       "coverTall": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-1200x1600_1200x1600-a148525911534c89b68b79a95df09121",
       "coverThumb": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-1200x1600_1200x1600-a148525911534c89b68b79a95df09121",
-      "startDate": "2026-12-18T16:00:00.000Z",
-      "endDate": "2026-12-19T16:00:00.000Z",
-      "startDateText": "12月19日 00:00",
-      "endDateText": "12月20日 00:00",
-      "endDateFull": "2026年12月20日 00:00",
-      "descriptionZh": "神秘游戏 3 - 2026 年假日特惠",
+      "startDate": "2026-12-19T16:00:00.000Z",
+      "endDate": "2026-12-20T16:00:00.000Z",
+      "startDateText": "12月20日 00:00",
+      "endDateText": "12月21日 00:00",
+      "endDateFull": "2026年12月21日 00:00",
+      "descriptionZh": "神秘游戏 4 - 2026 年假日特惠",
       "translated": true
     }
   ]
